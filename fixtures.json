@@ -1,0 +1,94 @@
+{
+  "documents": [
+    {
+      "id": "P-BOOK",
+      "title": "스튜디오 예약",
+      "keywords": [
+        "예약",
+        "대관",
+        "신청"
+      ],
+      "text": "스튜디오 예약은 이용일 14일 전부터 가능합니다."
+    },
+    {
+      "id": "P-CANCEL",
+      "title": "예약 취소",
+      "keywords": [
+        "취소",
+        "환불",
+        "위약금"
+      ],
+      "text": "취소 수수료는 이용일 이틀 전까지 부과하지 않습니다."
+    },
+    {
+      "id": "P-ACCESS",
+      "title": "스튜디오 출입",
+      "keywords": [
+        "출입",
+        "입장",
+        "키패드"
+      ],
+      "text": "입장 코드는 이용 시작 30분 전에 안내합니다."
+    },
+    {
+      "id": "P-GEAR",
+      "title": "장비 대여",
+      "keywords": [
+        "장비",
+        "대여",
+        "반납"
+      ],
+      "text": "마이크와 삼각대는 현장 데스크에서 대여할 수 있습니다."
+    }
+  ],
+  "versions": {
+    "baseline": {},
+    "candidate": {
+      "빌리기": [
+        "대여"
+      ],
+      "입장": [
+        "예약",
+        "대관"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "예약 언제",
+      "expected": "P-BOOK",
+      "term": "14일"
+    },
+    {
+      "id": "Q02",
+      "question": "취소 수수료",
+      "expected": "P-CANCEL",
+      "term": "이틀"
+    },
+    {
+      "id": "Q03",
+      "question": "마이크 빌리기",
+      "expected": "P-GEAR",
+      "term": "마이크"
+    },
+    {
+      "id": "Q04",
+      "question": "입장 코드",
+      "expected": "P-ACCESS",
+      "term": "30분"
+    },
+    {
+      "id": "Q05",
+      "question": "도시락 주문",
+      "expected": null,
+      "term": null
+    },
+    {
+      "id": "Q06",
+      "question": "장비 목록",
+      "expected": "P-GEAR",
+      "term": "삼각대"
+    }
+  ]
+}
