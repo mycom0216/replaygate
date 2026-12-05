@@ -57,6 +57,7 @@ def evaluate(fixture):
         rows.append(row)
     return rows
 
+# 기준 버전과 후보 버전의 통과 여부를 두 비트처럼 비교한다. ‘후보 실패’도 이전에 이미 실패하던 경우와 새로 발생한 회귀를 구분한다.
 def transition(row):
     old, new = row["baseline_pass"], row["candidate_pass"]
     if old and not new:
@@ -96,6 +97,7 @@ def save_run(db_path, fixture_sha, rows):
         )
     return run_id
 
+# 평가 결과는 현재 fixture로 다시 계산하지 않는다. 저장 당시의 답변과 판정이 그대로 나와야 서로 다른 실행을 비교할 수 있다.
 def load_run(db_path, run_id):
     with closing(connect(db_path)) as conn:
         exists = conn.execute("SELECT 1 FROM evaluation_run WHERE id = ?", (run_id,)).fetchone()
@@ -108,6 +110,7 @@ def main():
     cli = argparse.ArgumentParser(description="ReplayGate release regression evaluator")
     cli.add_argument("--db", type=Path, default=DEFAULT_DB)
     cli.add_argument("--version", choices=("baseline", "candidate"), default="candidate")
+    # 답변 조회·평가 실행·저장 결과 조회의 부수 효과가 다르므로 한 번에 하나만 허용한다. 옵션이 없으면 CLI 출력 대신 데스크톱 UI를 시작한다.
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--eval", action="store_true")
     mode.add_argument("--show", type=int)
