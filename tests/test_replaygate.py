@@ -12,6 +12,7 @@ class ReplayTests(unittest.TestCase):
         self.fixture, self.sha = load_fixture()
         self.rows = evaluate(self.fixture)
 
+    # 전체 정답 수가 같아도 이전에 통과한 사례를 놓칠 수 있다. 배포 기준은 합계와 사례별 퇴행을 따로 본다.
     def test_total_score_can_hide_regression(self):
         self.assertEqual(summarize(self.rows), dict(total=6, baseline=5, candidate=5,
                          regressions=1, improvements=1, gate="HOLD"))
