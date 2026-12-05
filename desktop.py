@@ -54,6 +54,7 @@ def launch(db_path):
         detail.configure(state="disabled")
 
     def render(rows, run_id):
+        # 표를 다시 그릴 때 행 ID와 결과 객체의 대응도 함께 갱신한다. 이전 실행에서 선택한 행의 답변이 현재 실행의 상세창에 나타나지 않게 한다.
         displayed.clear()
         tree.delete(*tree.get_children())
         for row in rows:
@@ -97,6 +98,7 @@ def launch(db_path):
                  f"기준 [{row['baseline_source'] or '보류'}] {row['baseline_answer']}\n"
                  f"후보 [{row['candidate_source'] or '보류'}] {row['candidate_answer']}")
 
+    # 개별 질문은 선택한 버전의 검색 결과만 보여 준다. 골든셋 전체 평가를 저장하는 run과 달리 새로운 실행 기록은 만들지 않는다.
     def ask(_event=None):
         fixture, _ = load_fixture()
         response = answer(fixture, question.get(), version.get())
