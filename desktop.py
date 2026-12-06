@@ -53,6 +53,8 @@ def launch(db_path):
         detail.insert("1.0", text)
         detail.configure(state="disabled")
 
+    # 리플레이 실행 결과를 화면 행으로 옮기는 함수입니다. 표시가 바뀐다고 원본 실행 데이터가 다시 계산되는 것은 아닙니다.
+    # 화면에서 이전 결과를 열 때는 선택한 실행 ID와 그 실행의 결과 행이 같은 기록을 가리키는지 확인하세요.
     def render(rows, run_id):
         # 표를 다시 그릴 때 행 ID와 결과 객체의 대응도 함께 갱신한다. 이전 실행에서 선택한 행의 답변이 현재 실행의 상세창에 나타나지 않게 한다.
         displayed.clear()
